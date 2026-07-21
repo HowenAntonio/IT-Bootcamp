@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Shopping List</title>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Simple Shopping List -->
+    <h1>My Shopping List</h1>
+    
+    <!-- Button for adding new items -->
+    <button onclick="addItem()" id="add-item-button">Add Item</button>
+
+    <!-- Button for cancel adding items -->
+    <button onclick="cancelAddItem()" id="cancel-add-button" style="display: none;">Cancel</button>
+
+    <!-- Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Item</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="shopping-list">
+            <!-- New field for adding items when the "Add Item" button is clicked -->
+
+            <tr style="display: none;" id="field-container">
+                <td></td>
+                <td><input type="text" placeholder="Item Name" id="item-input"></td>
+                <td id="add-button-cell" onclick="insertItem()"><button>Add</button></td>
+            </tr>
+
+            <!-- Existing items will be added here dynamically -->
+            
+        </tbody>
+    </table>
+</body>
+</html>

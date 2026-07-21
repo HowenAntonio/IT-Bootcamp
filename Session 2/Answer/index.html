@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Posts Manager</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Posts Manager</h1>
+      <div class="toolbar">
+        <input id="search" placeholder="Search title" /><button id="searchBtn">
+          Search</button
+        ><select id="sort">
+          <option value="">Default</option>
+          <option value="id-asc">ID ↑</option>
+          <option value="id-desc">ID ↓</option>
+          <option value="title-asc">Title A-Z</option>
+          <option value="title-desc">Title Z-A</option></select
+        ><button id="addBtn">Add Post</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Body</th>
+          </tr>
+        </thead>
+        <tbody id="posts"></tbody>
+      </table>
+      <div class="pager">
+        <button id="prev">Previous</button><span id="page"></span
+        ><button id="next">Next</button>
+      </div>
+    </div>
+    <div id="modal" class="modal hidden">
+      <div class="box">
+        <h2>Add Post</h2>
+        <div>
+          <label for="title">
+            Title
+            <input id="title" type="text" />
+          </label>
+          <small id="titleErr"></small>
+        </div>
+
+        <div>
+          <label for="body">
+            Body
+            <textarea id="body"></textarea>
+          </label>
+          <small id="bodyErr"></small>
+        </div>
+        <div class="actions">
+          <button id="close" type="button">Close</button>
+          <button id="submit" type="button">Submit</button>
+        </div>
+        <div>
+          <pre id="result"></pre>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
+>
