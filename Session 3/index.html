@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Treasury Transaction Manager</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Treasury Transaction Manager</h1>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="sortAlgorithm">Sort Algorithm</label>
+          <select id="sortAlgorithm">
+            <option value="bubble">Bubble Sort (O(n²))</option>
+            <option value="merge">Merge Sort (O(n log n))</option>
+            <option value="quick">Quick Sort (O(n log n))</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="sortField">Sort Field</label>
+          <select id="sortField">
+            <option value="id">ID</option>
+            <option value="amount">Amount</option>
+            <option value="date">Date</option>
+            <option value="customer">Customer</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="searchType">Search Type</label>
+          <select id="searchType">
+            <option value="linear">Linear Search (by Customer)</option>
+            <option value="binary">Binary Search (by ID)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="searchQuery">Search Query</label>
+          <input
+            type="text"
+            id="searchQuery"
+            placeholder="Enter search term..."
+          />
+        </div>
+
+        <div class="control-group" style="flex-direction: row; gap: 10px">
+          <button onclick="handleSort()">Sort</button>
+          <button onclick="handleSearch()">Search</button>
+          <button class="secondary" onclick="resetData()">Reset</button>
+        </div>
+      </div>
+
+      <div class="complexity-info" id="complexityInfo">
+        <strong>Algorithm Complexity Reference:</strong><br />
+        Bubble Sort: O(n²) time, O(1) space | Merge Sort: O(n log n) time, O(n)
+        space | Quick Sort: O(n log n) avg time, O(log n) space<br />
+        Linear Search: O(n) time | Binary Search: O(log n) time (requires sorted
+        data)
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat-item">
+          <span class="stat-label">Total Transactions</span>
+          <span class="stat-value" id="totalCount">0</span>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-label">Total Credits</span>
+          <span class="stat-value" id="totalCredits" style="color: #27ae60"
+            >$0.00</span
+          >
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-label">Total Debits</span>
+          <span class="stat-value" id="totalDebits" style="color: #e74c3c"
+            >$0.00</span
+          >
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-label">Net Balance</span>
+          <span class="stat-value" id="netBalance">$0.00</span>
+        </div>
+      </div>
+
+      <div id="messageArea"></div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTable"></tbody>
+        </table>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
